@@ -1,0 +1,61 @@
+---Entités principales
+
+1.Hotel
+
+   Hotel_Id (PK)
+
+   Hotel_name
+
+2.Type
+
+   Type_Id (PK)
+
+   Type_Name
+
+3.Room
+
+   Room_Id (PK)
+
+   Floor
+
+4.Category
+
+   Category_Id (PK)
+
+   Category_Name
+
+   Price
+
+   Beds_numbers
+
+5.Employee
+
+   Employee_Id (PK)
+
+   Employee_Name
+  
+   Employee_Speciality
+
+
+ 
+📌 Relations et transformations
+
+Hotel – Type (relation is, cardinalité 1,N ↔ 1,1)
+👉 Un hôtel appartient à un seul type, mais un type peut concerner plusieurs hôtels.
+➝ Ajoutons Type_Id comme clé étrangère dans Hotel.
+
+Hotel – Room (relation is composed, cardinalité 1,N ↔ 1,1)
+👉 Un hôtel possède plusieurs chambres, mais chaque chambre appartient à un seul hôtel.
+➝ Ajoutons Hotel_Id comme clé étrangère dans Room.
+
+Room – Category (relation is of, cardinalité 1,N ↔ 1,1)
+👉 Une catégorie peut concerner plusieurs chambres, mais chaque chambre est d’une seule catégorie.
+➝ Ajoutons Category_Id comme clé étrangère dans Room.
+
+Hotel – Employee (relation Works, cardinalité 1,N ↔ 1,1)
+👉 Un hôtel a plusieurs employés, mais chaque employé travaille dans un seul hôtel.
+➝ Ajoutons Hotel_Id comme clé étrangère dans Employee.
+
+Employee – Employee (relation leads, cardinalité 1,1 ↔ 1,N)
+👉 Un employé peut diriger plusieurs employés, mais un employé est dirigé par un seul chef.
+➝ Ajoutons Manager_Id (FK → Employee_Id) dans la table Employee.
